@@ -1,0 +1,82 @@
+body {
+    background-color: #fff7fa;
+    font-family: "Rounded Mplus 1c", "Yu Gothic", sans-serif;
+}
+
+.navbar {
+    background-color: #ff88c8 !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: white !important;
+    font-weight: 600;
+}
+
+.card {
+    border-radius: 14px;
+    border: 2px solid #ffb6dc;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(255, 182, 220, 0.3);
+}
+
+.btn-primary {
+    background-color: #ff88c8;
+    border-color: #ff88c8;
+}
+
+.btn-primary:hover {
+    background-color: #ff65b6;
+    border-color: #ff65b6;
+}
+
+.btn-success {
+    background-color: #ff88c8;
+    border-color: #ff88c8;
+}
+
+.btn-success:hover {
+    background-color: #ff65b6;
+    border-color: #ff65b6;
+}
+
+summary {
+    color: #ff65b6;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 文字用のハイライト */
+pre {
+    border-radius: 10px;
+}
+
+.btn-outline-danger {
+    border-color: #ff5e7d;
+    color: #ff5e7d;
+}
+
+.btn-outline-danger:hover {
+    background-color: #ff5e7d;
+    color: #fff;
+}
+
+.form-label {
+    margin-bottom: 0.3rem;
+}
+
+.btn-pink {
+    display: inline-block;
+    background-color: #ff73b3 !important;
+    color: #ffffff !important;
+    border-radius: 999px;
+    border: 1px solid #ff73b3 !important;
+    font-weight: 600;
+    padding: 0.6rem 1.8rem;
+}
+
+.btn-pink:hover {
+    background-color: #ff5fa5 !important;
+    border-color: #ff5fa5 !important;
+    color: #ffffff !important;
+}

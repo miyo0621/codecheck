@@ -1,0 +1,40 @@
+{% extends 'codecheck/base.html' %}
+
+{% block content %}
+<div class="py-4">
+    <h1 class="mb-2">{{ item.title }}</h1>
+    <p class="text-muted mb-3">
+        提出日時：{{ item.created_at }}
+    </p>
+
+    {% if item.has_error %}
+        <span class="badge bg-danger mb-2">エラー／警告あり</span>
+    {% else %}
+        <span class="badge bg-success mb-2">問題なし</span>
+    {% endif %}
+
+    <h5 class="mt-3">チェック結果</h5>
+    {% if item.error_message %}
+        <pre class="bg-light p-2 border rounded small">{{ item.error_message }}</pre>
+    {% else %}
+        <p>構文エラーや警告は特に見つかりませんでした。</p>
+    {% endif %}
+
+    <h5 class="mt-3">コード情報</h5>
+    <ul>
+        <li>行数：{{ line_count }} 行</li>
+        <li>文字数：{{ char_count }} 文字</li>
+        <li>print 文：{% if has_print %}あり{% else %}なし{% endif %}</li>
+    </ul>
+
+<h5 class="mt-3">コード</h5>
+<pre class="bg-dark text-light p-3 rounded small"><code class="language-python">
+{% for no, text in line_info %}
+{{ no }}: {{ text }}
+{% endfor %}
+</code></pre>
+
+
+    <a href="{% url 'history' %}" class="btn btn-link mt-3">← 履歴一覧に戻る</a>
+</div>
+{% endblock %}

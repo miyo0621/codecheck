@@ -1,0 +1,59 @@
+{% extends 'codecheck/base.html' %}
+
+{% block content %}
+<div class="py-4">
+    <h1 class="mb-3">提出されたコード履歴</h1>
+
+    {% if submissions %}
+        <div class="row gy-3">
+            {% for item in submissions %}
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title mb-1">
+                                        <a href="{% url 'submission_detail' item.pk %}" class="text-decoration-none">
+                                            {{ item.title }}
+                                        </a>
+                                    </h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">
+                                        {{ item.created_at }}
+                                    </h6>
+                                </div>
+
+                                <!-- 削除ボタン -->
+                                <div>
+                                    <a href="{% url 'delete' item.pk %}"
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('この履歴を本当に削除する？');">
+                                        削除
+                                    </a>
+                                </div>
+                            </div>
+
+                            {% if item.has_error %}
+                                <span class="badge bg-danger mb-2">エラー／警告あり</span>
+                                <pre class="bg-light p-2 border rounded small">{{ item.error_message }}</pre>
+                            {% else %}
+                                <span class="badge bg-success mb-2">問題なし</span>
+                                <p class="mb-2 text-muted small">
+                                    構文エラーや簡単な警告は特に見つかりませんでした。
+                                </p>
+                            {% endif %}
+
+                            <details class="mt-2">
+                                <summary class="text-primary" style="cursor: pointer;">コードを表示</summary>
+                                <pre class="mt-2 bg-dark text-light p-2 rounded small">{{ item.code }}</pre>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>まだコードは登録されていません。</p>
+    {% endif %}
+</div>
+{% endblock %}

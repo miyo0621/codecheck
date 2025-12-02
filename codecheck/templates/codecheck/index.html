@@ -1,0 +1,83 @@
+{% extends 'codecheck/base.html' %}
+
+{% block content %}
+<div class="py-5 text-center">
+    <h1 class="mb-3">codecheck</h1>
+    <p class="text-muted">
+        Pythonコードを送信して、構文エラーや注意点をチェックできるサービス
+    </p>
+
+<div class="mt-4">
+    <!-- ピンクのメインボタン -->
+    <a href="{% url 'submit' %}" class="btn btn-primary btn-lg me-3">
+        コードを送信する
+    </a>
+
+    <!-- サブボタン -->
+    <a href="{% url 'history' %}" class="btn btn-outline-secondary btn-lg">
+        提出履歴を見る
+    </a>
+</div>
+
+
+
+<div class="container mt-5">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"
+                 data-example="if 文の行で「if x == 3」と書いて末尾の : を付け忘れたときに、『expected ':'』というエラーと一緒に、どの行がおかしいか教えてくれます。">
+                <h5 class="fw-bold mb-2">構文エラーを自動チェック</h5>
+                <p class="text-muted small">送信されたコードを解析して、構文エラーの内容と原因を丁寧に表示します。</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"
+                 data-example="リストの index メソッドを『imdex』と書いてしまった場合に、『imdex は index の打ち間違いかもしれません』と注意してくれます。">
+                <h5 class="fw-bold mb-2">基本的な誤字も検出</h5>
+                <p class="text-muted small">imdex・pritn など、よくある打ち間違いを自動で見つけてくれます。</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"
+                 data-example="提出したコードを『1: def add(a, b)』『2: return a + b』のように行番号つき・カラー表示で確認できるので、エラーの行と見比べやすくなります。">
+                <h5 class="fw-bold mb-2">コードを綺麗に表示</h5>
+                <p class="text-muted small">カラー表示・行番号つきで読みやすく、履歴から何度でも読み返せます。</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- フッター -->
+<div class="text-center text-muted mt-5 mb-3 small">
+    codecheck © 2025
+</div>
+
+<!-- クリックしたカードの「例」を表示する -->
+<div id="example-box" class="text-center mt-4 mb-3" style="display: none;">
+    <p class="text-muted">
+        <strong>例：</strong><span id="example-text">カードをクリックすると、ここに具体例が表示されます。</span>
+    </p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const cards = document.querySelectorAll('.feature-card');
+    const box = document.getElementById('example-box');
+    const text = document.getElementById('example-text');
+
+    cards.forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+            const example = card.getAttribute('data-example');
+            text.textContent = example;
+            box.style.display = 'block';
+        });
+    });
+});
+</script>
+{% endblock %}
